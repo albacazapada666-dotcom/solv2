@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5X Protocol – Solana Reward Multiplier</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --solana-green: #14F195;
+            --solana-purple: #9945FF;
+            --dark-background: #0A0F1F;
+            --glass-background: rgba(255, 255, 255, 0.05);
+            --neon-border: rgba(20, 241, 149, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--dark-background);
+            color: white;
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+
+        /* Fundal animat cyberpunk */
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .galaxy-particle {
+            position: absolute;
+            background: radial-gradient(
+                circle, 
+                rgba(20, 241, 149, 0.1), 
+                transparent 70%
+            );
+            border-radius: 50%;
+            animation: galaxy-float 20s infinite alternate;
+        }
+
+        .light-trail {
+            position: absolute;
+            background: linear-gradient(
+                45deg, 
+                rgba(20, 241, 149, 0.2), 
+                rgba(153, 69, 255, 0.2)
+            );
+            transform-origin: center;
+            animation: trail-move 15s infinite linear;
+        }
+
+        .holographic-grid {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image: 
+                linear-gradient(0deg, transparent 0%, rgba(20, 241, 149, 0.05) 50%, transparent 100%),
+                linear-gradient(90deg, transparent 0%, rgba(153, 69, 255, 0.05) 50%, transparent 100%);
+            background-size: 50px 50px;
+            opacity: 0.3;
+            animation: grid-move 30s linear infinite;
+        }
+
+        @keyframes galaxy-float {
+            0% { transform: translateY(0) scale(0.8); }
+            100% { transform: translateY(-100px) scale(1.2); }
+        }
+
+        @keyframes trail-move {
+            0% { transform: rotate(0deg) scale(1); }
+            100% { transform: rotate(360deg) scale(1.5); }
+        }
+
+        @keyframes grid-move {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Container principal */
+        .protocol-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Card sticlă cu efecte neon */
+        .glass-card {
+            background: var(--glass-background);
+            border-radius: 20px;
+            padding: 50px;
+            backdrop-filter: blur(15px);
+            border: 2px solid var(--neon-border);
+            box-shadow: 
+                0 20px 50px rgba(20, 241, 149, 0.1),
+                0 0 100px rgba(153, 69, 255, 0.1);
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transform: rotateX(10deg);
+        }
+
+        /* Solana Logo în stil cyber */
+        .solana-logo-container {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(
+                135deg, 
+                var(--solana-green), 
+                var(--solana-purple)
+            );
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 30px;
+            box-shadow: 
+                0 0 30px rgba(20, 241, 149, 0.5),
+                0 0 60px rgba(153, 69, 255, 0.3);
+            transform: perspective(500px) rotateY(15deg);
+        }
+
+        .solana-logo {
+            width: 70%;
+            fill: white;
+        }
+
+        /* Titlu și subtitlu */
+        .headline {
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-align: center;
+            background: linear-gradient(
+                135deg, 
+                var(--solana-green), 
+                var(--solana-purple)
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .subheadline {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        /* Butoane */
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .cta-button {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .primary-button {
+            background: linear-gradient(
+                135deg, 
+                var(--solana-green), 
+                var(--solana-purple)
+            );
+            color: white;
+            box-shadow: 
+                0 10px 30px rgba(20, 241, 149, 0.3),
+                0 0 0 4px rgba(20, 241, 149, 0.1);
+        }
+
+        .secondary-button {
+            background: transparent;
+            border: 2px solid var(--solana-green);
+            color: var(--solana-green);
+        }
+
+        /* Insignă X5 */
+        .x5-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--solana-green);
+            color: var(--dark-background);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 20px rgba(20, 241, 149, 0.5);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .headline {
+                font-size: 2.5rem;
+            }
+            .subheadline {
+                font-size: 1rem;
+            }
+            .button-group {
+                flex-direction: column;
+                width: 100%;
+            }
+            .cta-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fundal animat cyber -->
+    <div class="background-container">
+        <div class="holographic-grid"></div>
+        <!-- Particule și trail-uri vor fi generate dinamic cu JavaScript -->
+    </div>
+
+    <div class="protocol-container">
+        <div class="glass-card">
+            <div class="x5-badge">5X Reward Boost</div>
+
+            <div class="solana-logo-container">
+                <svg 
+                    class="solana-logo" 
+                    xmlns="http://www.w3.org/2000/svg" 
+                    viewBox="0 0 397.7 311.7"
+                >
+                    <path d="M64.6 237.9c2.4-2.4 5.7-3.8 9.2-3.8h317.4c5.8 0 8.7 7 4.6 11.1l-64.2 64.2c-2.4 2.4-5.7 3.8-9.2 3.8H4.6c-5.8 0-8.7-7-4.6-11.1l64.6-64.2z" transform="translate(0 -97.9) scale(0.752)"/>
+                    <path d="M64.6 3.8C67.1 1.4 70.4 0 73.8 0h317.4c5.8 0 8.7 7 4.6 11.1l-64.2 64.2c-2.4 2.4-5.7 3.8-9.2 3.8H4.6c-5.8 0-8.7-7-4.6-11.1L64.6 3.8z" transform="translate(0 -97.9) scale(0.752)"/>
+                    <path d="M333.1 120.5c-2.4-2.4-5.7-3.8-9.2-3.8H6.5c-5.8 0-8.7 7-4.6 11.1l64.2 64.2c2.4 2.4 5.7 3.8 9.2 3.8h317.4c5.8 0 8.7-7 4.6-11.1l-64.2-64.2z" transform="translate(0 -97.9) scale(0.752)"/>
+                </svg>
+            </div>
+
+            <h1 class="headline">
+                5X Protocol – Solana Reward Multiplier
+            </h1>
+
+            <p class="subheadline">
+                Multiply your SOL rewards instantly. Connect your Phantom wallet and claim 5X rewards.
+            </p>
+
+            <div class="button-group">
+                <button class="cta-button primary-button" id="connect-wallet">
+                    Connect Wallet
+                </button>
+                <button class="cta-button secondary-button" id="mint-btn">
+                    Mint & Claim Rewards
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generare elemente dinamice de fundal
+        function createBackgroundElements() {
+            const container = document.querySelector('.background-container');
+            
+            // Particule galaxie
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('galaxy-particle');
+                particle.style.width = `${Math.random() * 100 + 20}px`;
+                particle.style.height = particle.style.width;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animationDuration = `${Math.random() * 20 + 10}s`;
+                particle.style.animationDelay = `${Math.random() * 10}s`;
+                container.appendChild(particle);
+            }
+
+            // Trail-uri de lumină
+            for (let i = 0; i < 10; i++) {
+                const trail = document.createElement('div');
+                trail.classList.add('light-trail');
+                trail.style.width = `${Math.random() * 500 + 200}px`;
+                trail.style.height = `${Math.random() * 10 + 2}px`;
+                trail.style.left = `${Math.random() * 100}%`;
+                trail.style.top = `${Math.random() * 100}%`;
+                trail.style.animationDuration = `${Math.random() * 30 + 20}s`;
+                trail.style.animationDelay = `${Math.random() * 15}s`;
+                trail.style.transform = `rotate(${Math.random() * 360}deg)`;
+                container.appendChild(trail);
+            }
+        }
+
+        createBackgroundElements();
+
+        // Integrare funcționalitate wallet
+        window.addEventListener('load', function() {
+            const connectWalletBtn = document.getElementById('connect-wallet');
+            const mintBtn = document.getElementById('mint-btn');
+            
+            function isMobile() {
+                return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            }
+
+            function openInPhantom() {
+                const currentUrl = window.location.href;
+                const phantomUrl = `https://phantom.app/ul/browse/${encodeURIComponent(currentUrl)}?ref=https://phantom.app`;
+                window.location.href = phantomUrl;
+            }
+
+            if (isMobile() && !window.solana) {
+                if (connectWalletBtn) {
+                    connectWalletBtn.textContent = "Open in Phantom";
+                    connectWalletBtn.onclick = function(e) {
+                        e.preventDefault();
+                        openInPhantom();
+                    };
+                }
+                if (mintBtn) {
+                    mintBtn.textContent = "Open in Phantom";
+                    mintBtn.onclick = function(e) {
+                        e.preventDefault();
+                        openInPhantom();
+                    };
+                }
+            } else {
+                if (mintBtn && connectWalletBtn) {
+                    mintBtn.addEventListener('click', function() {
+                        connectWalletBtn.click();
+                    });
+                }
+            }
+        });
+    </script>
+    
+    <!-- Secțiune How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Connect Wallet</h3>
+                    <p class="step-description">
+                        Connect your Phantom or Solflare wallet securely to the protocol.
+                    </p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Choose SOL Amount</h3>
+                    <p class="step-description">
+                        Select how much SOL you want to deposit into the protocol.
+                    </p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Confirm Transaction</h3>
+                    <p class="step-description">
+                        Review and approve the transaction in your wallet.
+                    </p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">Receive 5X Reward</h3>
+                    <p class="step-description">
+                        Instantly receive 5x the value in FiveX tokens to your wallet.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secțiune Protocol Statistics -->
+    <section class="protocol-statistics">
+        <div class="container">
+            <h2 class="section-title">Protocol Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total SOL Deposited</div>
+                    <div class="stat-value">1,247</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Rewards Distributed</div>
+                    <div class="stat-value">6,235</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Active Users</div>
+                    <div class="stat-value">892</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Protocol Balance</div>
+                    <div class="stat-value">$2.4M</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        /* Stiluri pentru How It Works și Protocol Statistics */
+        .how-it-works, .protocol-statistics {
+            background: rgba(10, 15, 31, 0.9);
+            padding: 100px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 50px;
+            background: linear-gradient(135deg, var(--solana-green), var(--solana-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .steps-container, .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .step-card, .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--solana-green), var(--solana-purple));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .step-title {
+            color: var(--solana-green);
+            margin-bottom: 15px;
+        }
+
+        .step-description {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            color: var(--solana-green);
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .step-card:hover, .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(20, 241, 149, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .steps-container, .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    
+    <!-- Scripturi Solana -->
+    <script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.js"></script>
+    <script src="./scripts.js"></script>
+</body>
+</html>
